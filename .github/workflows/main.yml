@@ -5,8 +5,20 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
+  sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Test
-        run: echo "GitHub Actions funktioniert"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.SYNC_TO_GIT_ELO_COM_TOKEN }}
+        run: |
+          git remote add git_elo_com \
+            "https://oauth2:${GITLAB_TOKEN}@git.elo.com/tools/ix-api-ai"
+
+          git push git_elo_com --all
+          git push git_elo_com --tags
