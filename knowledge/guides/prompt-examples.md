@@ -3,6 +3,7 @@
 Example prompts for AI coding agents that use this repository. Start the agent
 with the repository available in the workspace so it can load the skill
 [skills/elo-indexserver-rest/SKILL.md](../../skills/elo-indexserver-rest/SKILL.md).
+The following examples assume that the project is cloned at /home/wolfgang/git/tools/ix-api-ai/
 
 ## Java/Gradle demo: package with mask and aspects
 
@@ -22,7 +23,7 @@ Create a default environment for debugging with IX_URL=http://localhost:9090/ix-
 ## .NET application imports supplier data
 
 Write a C# .NET application that imports the supplier data from a business central instance into an ELO repository.
-Use the information at https://github.com/ELO-Digital-Office/ix-api-ai to connect to ELO. 
+Use the information at /home/wolfgang/git/tools/ix-api-ai/README.md to connect to ELO. 
 Create a metadata Gen2 mask and suitable aspects in a package.
 
 ## Time tracking 
