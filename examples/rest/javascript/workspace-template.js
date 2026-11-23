@@ -41,8 +41,8 @@ var workspaceTemplate = {
     aclList: ['(E10E1000-E100-E100-E100-E10E10E10E41)',
         '(48A4D2E0-F94F-5AC9-B3FD-5F8EFC41A904)'],
     defaultRole: 'MEMBER',
-    roles: {
-        '(26A1A081-2E70-4C4A-A538-17575F5D5C06)': {
+    roles: [
+        {
             guid: '(26A1A081-2E70-4C4A-A538-17575F5D5C06)',
             name: 'Destroyer',
             identifier: 'NEW_ROLE_1',
@@ -72,14 +72,14 @@ var workspaceTemplate = {
             noAvailableFlowsActions: null,
             roleConfigInfoBox: null,
         },
-        '(60023336-A04A-4BF9-941E-894C93E6FA4A)': {
+        {
             guid: '(60023336-A04A-4BF9-941E-894C93E6FA4A)',
             label: 'Administrator',
             identifier: 'ADMINISTRATOR',
             labelTranslationKey: "WORKSPACE.ROLE.ADMINISTRATOR",
             isMain: true,
             acl: [
-                "WL",
+                "W",
                 "E",
                 "D",
                 "P"
@@ -96,7 +96,7 @@ var workspaceTemplate = {
                 "ALLOW_NEW_MASKS_AND_CHECK_EXCLUDED"
             ]
         },
-        '(7802CFDA-ECFC-4DE4-ADB7-AD6389B4713B)': {
+        {
             guid: '(7802CFDA-ECFC-4DE4-ADB7-AD6389B4713B)',
             label: 'Member',
             identifier: 'MEMBER',
@@ -118,7 +118,7 @@ var workspaceTemplate = {
                 "ALLOW_NEW_MASKS_AND_CHECK_EXCLUDED"
             ]
         },
-        '(BA8C9071-537C-45DA-A672-BC6C43C67664)': {
+        {
             guid: '(BA8C9071-537C-45DA-A672-BC6C43C67664)',
             name: 'Operator',
             identifier: 'NEW_ROLE_2',
@@ -148,9 +148,9 @@ var workspaceTemplate = {
             noAvailableFlowsActions: null,
             roleConfigInfoBox: null,
         },
-    },
-    maskUsages: {
-        '(6E4752E5-3D90-4963-B71F-59F9FB8FEFC1)': {
+    ],
+    maskUsages: [
+        {
             guid: '(6E4752E5-3D90-4963-B71F-59F9FB8FEFC1)',
             maskGuid: '(64C5DA01-E936-9C2B-1F8E-EAF874ED62A0)',
             created: true,
@@ -167,25 +167,25 @@ var workspaceTemplate = {
             functionTooltip: "Neuen Lieferant erstellen",
             title: "Lieferanten"
         }
-    },
+    ],
     viewArea: {
         views: {
             '64C5DA01-E936-9C2B-1F8E-EAF874ED62A0': {
-                tabs: {
-                    '(55F6B6A8-500D-41DA-9A9D-04884E316000)': {
+                tabs: [
+                    {
                         guid: '(55F6B6A8-500D-41DA-9A9D-04884E316000)',
                         type: 'table',
                         titleTranslationKey: "PWORKSPACE1.WORKSPACE_VIEW.NEW_WORKSPACE_TYPE.NEW_TABLE_1",
                         config: {
-                            columns: {
-                                'f136b079-894f-fe51-e565-ab7f844139a4': {
+                            columns: [
+                                {
                                     guid: "f136b079-894f-fe51-e565-ab7f844139a4",
                                     field: "name",
                                     displayName: "Short name",
                                     type: "elo.base.Text",
                                     aspectAssocField: "name"
                                 },
-                                '628dcf5d-d37d-e57c-c8b8-e855241ec2e2': {
+                                {
                                     guid: "628dcf5d-d37d-e57c-c8b8-e855241ec2e2",
                                     field: "KOMMUNIKATION¶EMAIL",
                                     displayName: "E-Mail",
@@ -197,7 +197,7 @@ var workspaceTemplate = {
                                     aspectGuid: "(F7476C76-7C91-9161-EBE0-7156F78C8F55)",
                                     name: "E-Mail"
                                 },
-                                '8878c162-9c6e-2788-0f85-bc3840ab627d': {
+                                {
                                     field: "KOMMUNIKATION¶TELEFON",
                                     nameTranslationKey: "Telefon",
                                     displayName: "Telefon",
@@ -210,10 +210,10 @@ var workspaceTemplate = {
                                     guid: "8878c162-9c6e-2788-0f85-bc3840ab627d",
                                     name: "Telefon"
                                 }
-                            }
+                            ]
                         }
                     }
-                }
+                ]
             }
         }
     }

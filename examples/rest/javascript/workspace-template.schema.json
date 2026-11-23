@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.elo.com/api/schemas/workspace-template.schema.json",
+  "title": "WorkspaceTemplateRequest",
+  "description": "Workspace template schema to be used in generated clients. This schema simplifies the handling of workspace templates in client applications.",
+  "type": "object",
+  "required": ["templateDisplayNameTranslationKey"],
+  "properties": {
+    "templateId": {
+      "type": "string",
+      "description": "Identifier of the template: package namespace, WORKSPACE, and an identifier, separated by underscores, for example MYPACKAGE_WORKSPACE_CONTRACT. Dots are not allowed.",
+      "pattern": "^[^.]+$"
+    },
+    "templateDisplayName": {
+      "type": "string",
+      "description": "Display name of the template."
+    },
+    "templateDisplayNameTranslationKey": {
+      "type": "string",
+      "description": "Translation key of the template title. Clients read the title through this key and expect it to exist; the plugin treats a missing key as an empty string."
+    },
+    "packageName": {
+      "$ref": "#/$defs/guid",
+      "description": "GUID of the package the template belongs to."
+    },
+    "level": {
+      "type": "integer",
+      "description": "Package level of the template (100 = Basic). The plugin rejects 1000 and above with HTTP 400.",
+      "minimum": 0,
+      "maximum": 999
+    },
+    "aclList": {
+      "type": "array",
+      "description": "GUIDs of the ACL entries (users or groups) of the template.",
+      "items": { "$ref": "#/$defs/guid" }
+    },
+    "defaultRole": {
+      "type": "string",
+      "description": "Identifier of the role that new members get by default, for example MEMBER."
+    },
+    "roles": {
+      "type": "array",
+      "description": "Workspace roles. If omitted, the plugin adds its standard roles.",
+      "items": { "$ref": "#/$defs/role" }
+    },
+    "maskUsages": {
+      "type": "array",
+      "description": "Masks that can be created in the workspace.",
+      "items": { "$ref": "#/$defs/maskUsage" }
+    },
+    "viewArea": { "$ref": "#/$defs/viewArea" }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "guid": {
+      "type": "string",
+      "description": "GUID in ELO notation with parentheses.",
+      "pattern": "^\\([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\\)$"
+    },
+    "plainGuid": {
+      "type": "string",
+      "description": "GUID without parentheses.",
+      "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+    },
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "role": {
+      "type": "object",
+      "description": "Workspace role. Roles use either name/nameTranslationKey or label/labelTranslationKey for the title.",
+      "required": ["guid", "identifier"],
+      "properties": {
+        "guid": { "$ref": "#/$defs/guid" },
+        "identifier": {
+          "type": "string",
+          "description": "Identifier of the role, for example ADMINISTRATOR, MEMBER, or NEW_ROLE_1."
+        },
+        "name": { "type": "string" },
+        "nameTranslationKey": { "type": "string" },
+        "label": { "type": "string" },
+        "labelTranslationKey": { "type": "string" },
+        "isMain": {
+          "type": "boolean",
+          "description": "True for the main (administrator) role."
+        },
+        "isDefault": {
+          "type": "boolean",
+          "description": "True for the role that new members get by default."
+        },
+        "acl": {
+          "$ref": "#/$defs/stringList",
+          "description": "Access rights of the role on the workspace, for example R, W, D, E, L, P."
+        },
+        "xacl": {
+          "$ref": "#/$defs/stringList",
+          "description": "Access rights that can be granted on content in the workspace, for example R, W, D, E, L, P."
+        },
+        "allowedBusinessObjectsToCreate": {
+          "$ref": "#/$defs/stringList",
+          "description": "Rules for the business objects the role can create, for example ALLOW_NEW_MASKS_AND_CHECK_EXCLUDED."
+        },
+        "excludedBusinessObjectsToCreate": { "$ref": "#/$defs/stringList" },
+        "excludedActionGuids": { "$ref": "#/$defs/stringList" },
+        "newOriginalName": { "type": "string" },
+        "roleConfigInfoBoxRegardingFlowsActions": { "type": ["string", "null"] },
+        "noAvailableFlowsActions": { "type": ["boolean", "string", "null"] },
+        "roleConfigInfoBox": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "maskUsage": {
+      "type": "object",
+      "required": ["guid", "maskGuid"],
+      "properties": {
+        "guid": { "$ref": "#/$defs/guid" },
+        "maskGuid": {
+          "$ref": "#/$defs/guid",
+          "description": "GUID of the mask."
+        },
+        "maskName": { "type": "string" },
+        "displayName": { "type": "string" },
+        "packageName": { "type": "string" },
+        "sordType": {
+          "type": "integer",
+          "description": "Sord type of the mask. Prefer the CONST.SORD_TYPE values."
+        },
+        "created": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "includeChildrenMasks": { "type": "boolean" },
+        "title": { "type": "string" },
+        "titleTranslationKey": { "type": "string" },
+        "functionName": { "type": "string" },
+        "functionNameTranslationKey": { "type": "string" },
+        "functionTooltip": { "type": "string" },
+        "functionTooltipTranslationKey": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "viewArea": {
+      "type": "object",
+      "description": "Views of the workspace.",
+      "properties": {
+        "views": {
+          "type": "object",
+          "description": "Views keyed by the GUID of the mask (without parentheses).",
+          "additionalProperties": { "$ref": "#/$defs/view" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "view": {
+      "type": "object",
+      "properties": {
+        "tabs": {
+          "type": "array",
+          "description": "Tabs of the view.",
+          "items": { "$ref": "#/$defs/tab" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "tab": {
+      "type": "object",
+      "required": ["guid", "type"],
+      "properties": {
+        "guid": { "$ref": "#/$defs/guid" },
+        "type": {
+          "type": "string",
+          "description": "Tab type, for example table."
+        },
+        "titleTranslationKey": { "type": "string" },
+        "config": {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "type": "array",
+              "description": "Table columns.",
+              "items": { "$ref": "#/$defs/column" }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "column": {
+      "type": "object",
+      "required": ["guid", "field"],
+      "properties": {
+        "guid": { "$ref": "#/$defs/plainGuid" },
+        "field": {
+          "type": "string",
+          "description": "Field of the Sord or the aspect field, for example name or KOMMUNIKATION¶EMAIL."
+        },
+        "name": { "type": "string" },
+        "nameTranslationKey": { "type": "string" },
+        "displayName": { "type": "string" },
+        "type": {
+          "type": "string",
+          "description": "Data type of the column, for example elo.base.Text. Can be empty."
+        },
+        "aspectAssocField": { "type": "string" },
+        "aspectName": { "type": "string" },
+        "aspectAssocName": { "type": "string" },
+        "aspectAssocDisplayName": { "type": "string" },
+        "aspectGuid": { "$ref": "#/$defs/guid" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

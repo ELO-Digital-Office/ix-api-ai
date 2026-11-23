@@ -43,7 +43,7 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
 | [move-sord.js](javascript/move-sord.js) | Move an object | `refSord` | [Folders](../../knowledge/guides/folders.md) |
 | [workflow.js](javascript/workflow.js) | Start workflows, find and forward tasks | `startWorkFlow`, `startAdHocWorkFlow`, `beginEditWorkFlowNode`, `endEditWorkFlowNode` | [Workflows](../../knowledge/guides/workflows.md) |
 | [invoke-rf.js](javascript/invoke-rf.js) | Call a registered function | `executeRegisteredFunctionString` | |
-| [workspace-template.js](javascript/workspace-template.js) | Create a workspace template via the ELO Spaces plugin (not part of the Indexserver OpenAPI) | `POST /plugin/de.elo.ix.plugin.rest/com.elo.spaces/config/template/{packageGuid}/workspace/{level}` | |
+| [workspace-template.js](javascript/workspace-template.js) | Create a workspace template via the ELO Spaces plugin (not part of the Indexserver OpenAPI); [workspace-template.schema.json](javascript/workspace-template.schema.json) is the JSON Schema of the request body; [WorkspaceTemplate.java](java/WorkspaceTemplate.java) is the matching Java model (records, Java 16+) | `POST /plugin/de.elo.ix.plugin.rest/com.elo.spaces/config/template/{packageGuid}/workspace/{level}` | |
 
 ## Running
 
