@@ -43,12 +43,13 @@
       "description": "Workspace roles. If omitted, the plugin adds its standard roles.",
       "items": { "$ref": "#/$defs/role" }
     },
-    "maskUsages": {
+    "masks": {
       "type": "array",
       "description": "Masks that can be created in the workspace.",
-      "items": { "$ref": "#/$defs/maskUsage" }
+      "items": { "$ref": "#/$defs/mask" }
     },
-    "viewArea": { "$ref": "#/$defs/viewArea" }
+    "viewArea": { "$ref": "#/$defs/viewArea" },
+    "treeArea": { "$ref": "#/$defs/treeArea" }
   },
   "additionalProperties": true,
   "$defs": {
@@ -109,7 +110,7 @@
       },
       "additionalProperties": true
     },
-    "maskUsage": {
+    "mask": {
       "type": "object",
       "required": ["guid", "maskGuid"],
       "properties": {
@@ -142,16 +143,135 @@
       "description": "Views of the workspace.",
       "properties": {
         "views": {
+          "type": "array",
+          "description": "Views of the workspace, one entry per mask.",
+          "items": { "$ref": "#/$defs/view" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "treeArea": {
+      "type": "object",
+      "description": "Filter trees and groupings of the workspace, in the order of display.",
+      "properties": {
+        "trees": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/treeNode" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "treeNode": {
+      "type": "object",
+      "description": "Filter tree, level, or grouping. A filter tree is a top-level node with filters, includeChildMasks, and levels (children) or a listing (dynChildren). A level is a node in children that refines the filter of its parent. A grouping is a top-level node with isGrouping that structures the trees. A node has either children or dynChildren.",
+      "required": ["identifier"],
+      "properties": {
+        "guid": {
+          "$ref": "#/$defs/guid",
+          "description": "GUID of the node. Only top-level nodes need it. If it is missing, the plugin assigns one."
+        },
+        "identifier": {
+          "type": "string",
+          "description": "Identifier of the node. Unique; upper case letters, digits, and underscores; the first character is a letter.",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "titleTranslationKey": {
+          "type": "string",
+          "description": "Translation key of the title, for example <namespace>.WORKSPACE_FILTERTREE.<template>.<identifier>. Use WORKSPACE_LEVEL for levels and WORKSPACE_GROUPING for groupings."
+        },
+        "isTreeIconsEnabled": {
+          "type": "boolean",
+          "description": "True if the tree shows the icon of the entry type of the mask."
+        },
+        "isGrouping": {
+          "type": "boolean",
+          "description": "True for a grouping."
+        },
+        "filters": {
+          "type": "array",
+          "description": "Filters of the node. All filters apply at the same time.",
+          "items": { "$ref": "#/$defs/filter" }
+        },
+        "includeChildMasks": {
+          "type": "boolean",
+          "description": "True if the tree also shows entries of child masks. Only for filter trees; the default is true."
+        },
+        "children": {
+          "type": "array",
+          "description": "Levels below the node.",
+          "items": { "$ref": "#/$defs/treeNode" }
+        },
+        "dynChildren": { "$ref": "#/$defs/dynChildren" }
+      },
+      "not": { "required": ["children", "dynChildren"] },
+      "additionalProperties": true
+    },
+    "filter": {
+      "type": "object",
+      "description": "Filter of a tree node.",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["mask", "field", "relation", "aggDate", "oneof", "spaceGuid"],
+          "description": "mask: entries of the mask in value (GUID). field: entries with the value in the field key. relation: entries related to the entry in value (GUID) through the field key. aggDate: date value in a listing; only valid in the scope of a listing. oneof: entries with one of the values in the field key. spaceGuid: entries in the current workspace; value is %WORKSPACE_GUID%."
+        },
+        "key": {
+          "type": "string",
+          "description": "Field. An aspect field is <aspect association>¶<line>, for example KUNDENADRESSE¶ORT."
+        },
+        "value": { "type": "string" },
+        "values": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "negate": {
+          "type": "boolean",
+          "description": "True inverts the filter."
+        },
+        "includeChildMasks": {
+          "type": "boolean",
+          "description": "Only for type mask: also consider child masks."
+        }
+      },
+      "additionalProperties": true
+    },
+    "dynChildren": {
+      "type": "object",
+      "description": "Listing by field value. For each existing value of the field, the workspace creates a level when it displays the tree. The listing appears when at least one entry has a value.",
+      "required": ["aggregate"],
+      "properties": {
+        "aggregate": {
           "type": "object",
-          "description": "Views keyed by the GUID of the mask (without parentheses).",
-          "additionalProperties": { "$ref": "#/$defs/view" }
+          "required": ["type", "scope"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["terms"],
+              "description": "Kind of aggregation. For field values, terms."
+            },
+            "scope": {
+              "$ref": "#/$defs/filter",
+              "description": "Field of the listing as a filter of type field, relation, or aggDate."
+            }
+          },
+          "additionalProperties": true
+        },
+        "displayCount": {
+          "type": "boolean",
+          "description": "True shows the number of entries for each value."
         }
       },
       "additionalProperties": true
     },
     "view": {
       "type": "object",
+      "required": ["maskGuid"],
       "properties": {
+        "maskGuid": {
+          "$ref": "#/$defs/guid",
+          "description": "GUID of the mask the view belongs to."
+        },
         "tabs": {
           "type": "array",
           "description": "Tabs of the view.",

@@ -149,7 +149,7 @@ var workspaceTemplate = {
             roleConfigInfoBox: null,
         },
     ],
-    maskUsages: [
+    masks: [
         {
             guid: '(6E4752E5-3D90-4963-B71F-59F9FB8FEFC1)',
             maskGuid: '(64C5DA01-E936-9C2B-1F8E-EAF874ED62A0)',
@@ -169,8 +169,9 @@ var workspaceTemplate = {
         }
     ],
     viewArea: {
-        views: {
-            '64C5DA01-E936-9C2B-1F8E-EAF874ED62A0': {
+        views: [
+            {
+                maskGuid: '(64C5DA01-E936-9C2B-1F8E-EAF874ED62A0)',
                 tabs: [
                     {
                         guid: '(55F6B6A8-500D-41DA-9A9D-04884E316000)',
@@ -215,7 +216,51 @@ var workspaceTemplate = {
                     }
                 ]
             }
-        }
+        ]
+    },
+    treeArea: {
+        trees: [
+            {
+                // A filter tree: top-level node with the mask filter and a fixed level.
+                guid: '(3F1C2A7B-6D6E-4C57-9E43-2E1A9B7C5D10)',
+                identifier: 'ALL_SUPPLIERS',
+                titleTranslationKey: 'PWORKSPACE1.WORKSPACE_FILTERTREE.NEW_WORKSPACE_TYPE.ALL_SUPPLIERS',
+                isTreeIconsEnabled: false,
+                filters: [
+                    { type: 'mask', value: '(64C5DA01-E936-9C2B-1F8E-EAF874ED62A0)' },
+                    // Only entries of this workspace. Omit this filter to show entries of other workspaces, too.
+                    { type: 'spaceGuid', value: '%WORKSPACE_GUID%' }
+                ],
+                includeChildMasks: true,
+                children: [
+                    {
+                        // A level refines the filter of its parent.
+                        identifier: 'WITH_PHONE',
+                        titleTranslationKey: 'PWORKSPACE1.WORKSPACE_LEVEL.NEW_WORKSPACE_TYPE.WITH_PHONE',
+                        filters: [
+                            { type: 'oneof', key: 'KOMMUNIKATION¶TELEFON', values: ['0711 1234', '0711 5678'] }
+                        ],
+                        children: []
+                    }
+                ]
+            },
+            {
+                // A listing: the workspace creates a level for each value of the field.
+                guid: '(8B2D4E6F-1A3C-4B5D-8F70-9C1E2D3A4B5C)',
+                identifier: 'SUPPLIERS_BY_EMAIL',
+                titleTranslationKey: 'PWORKSPACE1.WORKSPACE_FILTERTREE.NEW_WORKSPACE_TYPE.SUPPLIERS_BY_EMAIL',
+                isTreeIconsEnabled: false,
+                filters: [
+                    { type: 'mask', value: '(64C5DA01-E936-9C2B-1F8E-EAF874ED62A0)' },
+                    { type: 'spaceGuid', value: '%WORKSPACE_GUID%' }
+                ],
+                includeChildMasks: true,
+                dynChildren: {
+                    aggregate: { type: 'terms', scope: { type: 'field', key: 'KOMMUNIKATION¶EMAIL' } },
+                    displayCount: true
+                }
+            }
+        ]
     }
 };
 
@@ -236,6 +281,135 @@ function makeWorkspaceTemplateId(packageNamespace, identifier) {
 
 
 /**
+ * Prefix and suffix of the configuration key that holds the tabs of one view.
+ * The plugin stores the tabs of the view of a mask under `viewArea¶views¶<mask GUID without parentheses>¶tabs`.
+ */
+const VIEW_TABS_KEY_PREFIX = 'viewArea\u00B6views\u00B6';
+const VIEW_TABS_KEY_SUFFIX = '\u00B6tabs';
+
+/**
+ * Configuration key under which the plugin stores the filter trees and groupings: `treeArea¶trees`.
+ */
+const TREES_KEY = 'treeArea\u00B6trees';
+
+/**
+ * Key of the GUID of roles, masks, tabs, and tree nodes in the template object and in the plugin's format.
+ */
+const GUID_KEY = 'guid';
+const PLUGIN_GUID_KEY = '$$guid';
+
+/**
+ * Key that marks a grouping among the tree nodes in the template object and in the plugin's format.
+ */
+const GROUPING_KEY = 'isGrouping';
+const PLUGIN_GROUPING_KEY = '$isGrouping';
+
+/**
+ * Renames a key in each object of an array and keeps the order of the keys.
+ * The input is not modified.
+ *
+ * @param {Array<Object>|undefined} items Objects to copy. `undefined` is returned unchanged.
+ * @param {string} from Current key.
+ * @param {string} to New key.
+ * @param {boolean} [recursive=false] True also renames the key in the array `children` of each object.
+ * @returns {Array<Object>|undefined} Copies of the objects with the renamed key.
+ */
+function renameKeys(items, from, to, recursive) {
+    if (!Array.isArray(items)) {
+        return items;
+    }
+    return items.map(function (item) {
+        var copy = {};
+        for (var key of Object.keys(item)) {
+            copy[key === from ? to : key] = item[key];
+        }
+        if (recursive && copy.children) {
+            copy.children = renameKeys(copy.children, from, to, true);
+        }
+        return copy;
+    });
+}
+
+/**
+ * Transforms a workspace template into the format that the plugin expects.
+ * The template object, see workspace-template.schema.json, has the views as array `viewArea.views` with the
+ * mask GUID in `maskGuid`. The plugin stores each view under its own key
+ * `viewArea¶views¶<mask GUID without parentheses>¶tabs`. It stores `treeArea.trees` under the key `treeArea¶trees`.
+ * The member `guid` of roles, masks, tabs, and tree nodes is named `$$guid` in the plugin's format,
+ * and `isGrouping` of tree nodes is named `$isGrouping`.
+ * The input is not modified. Other members of `viewArea` and `treeArea` are not supported by the plugin and are dropped.
+ *
+ * @param {Object} template Workspace template with `viewArea.views` as array.
+ * @returns {Object} Copy of the template without `viewArea` and `treeArea` but with one `viewArea¶views¶…¶tabs`
+ *   member per view and the member `treeArea¶trees`.
+ * @throws {Error} If a view has no `maskGuid`.
+ */
+function serializeWorkspaceTemplate(template) {
+    var body = Object.assign({}, template);
+    delete body.viewArea;
+    delete body.treeArea;
+    if (body.roles) {
+        body.roles = renameKeys(body.roles, GUID_KEY, PLUGIN_GUID_KEY);
+    }
+    if (body.masks) {
+        body.masks = renameKeys(body.masks, GUID_KEY, PLUGIN_GUID_KEY);
+    }
+
+    if (template.treeArea && template.treeArea.trees) {
+        var trees = renameKeys(template.treeArea.trees, GUID_KEY, PLUGIN_GUID_KEY, true);
+        body[TREES_KEY] = renameKeys(trees, GROUPING_KEY, PLUGIN_GROUPING_KEY, true);
+    }
+
+    var views = (template.viewArea && template.viewArea.views) || [];
+    for (var view of views) {
+        if (!view.maskGuid) {
+            throw new Error('A view requires the maskGuid.');
+        }
+        body[VIEW_TABS_KEY_PREFIX + view.maskGuid.replace(/[()]/g, '') + VIEW_TABS_KEY_SUFFIX] = renameKeys(view.tabs || [], GUID_KEY, PLUGIN_GUID_KEY);
+    }
+    return body;
+}
+
+/**
+ * Transforms a workspace template received from the plugin into the format of workspace-template.schema.json.
+ * This is the inverse of serializeWorkspaceTemplate(): every member `viewArea¶views¶<mask GUID>¶tabs` becomes an
+ * entry of the array `viewArea.views`, and `treeArea¶trees` becomes `treeArea.trees`. The member `$$guid` of roles,
+ * masks, tabs, and tree nodes becomes `guid`, and `$isGrouping` becomes `isGrouping`. The input is not modified.
+ * Query the plugin with `entities=false&explode=false` to receive the flat keys.
+ *
+ * @param {Object} body Workspace template as sent to or received from the plugin.
+ * @returns {Object} Copy of the template with `viewArea.views` as array. `viewArea` is omitted if there are no views, and `treeArea` if there are no trees.
+ */
+function deserializeWorkspaceTemplate(body) {
+    var template = {};
+    var views = [];
+
+    for (var key of Object.keys(body)) {
+        if (key.startsWith(VIEW_TABS_KEY_PREFIX) && key.endsWith(VIEW_TABS_KEY_SUFFIX)) {
+            var maskGuid = key.substring(VIEW_TABS_KEY_PREFIX.length, key.length - VIEW_TABS_KEY_SUFFIX.length);
+            views.push({ maskGuid: '(' + maskGuid + ')', tabs: renameKeys(body[key], PLUGIN_GUID_KEY, GUID_KEY) });
+        } else if (key === TREES_KEY) {
+            var trees = renameKeys(body[key], PLUGIN_GUID_KEY, GUID_KEY, true);
+            template.treeArea = { trees: renameKeys(trees, PLUGIN_GROUPING_KEY, GROUPING_KEY, true) };
+        } else {
+            template[key] = body[key];
+        }
+    }
+
+    if (views.length > 0) {
+        template.viewArea = { views: views };
+    }
+    if (template.roles) {
+        template.roles = renameKeys(template.roles, PLUGIN_GUID_KEY, GUID_KEY);
+    }
+    if (template.masks) {
+        template.masks = renameKeys(template.masks, PLUGIN_GUID_KEY, GUID_KEY);
+    }
+    return template;
+}
+
+
+/**
  * Creates a workspace template (workspace type) with the ELO Spaces plugin.
  * The endpoint is not part of the IXServicePortIF but of the plugin `com.elo.spaces`, which is
  * reached through the REST plugin `de.elo.ix.plugin.rest`. It is not described in the OpenAPI definition.
@@ -245,7 +419,8 @@ function makeWorkspaceTemplateId(packageNamespace, identifier) {
  * @param {string} templateId Template ID, see makeWorkspaceTemplateId().
  * @param {string} displayNameTranslationKey Translation key of the template title.
  * @param {number} [level=100] Package level of the template, 0..999 (100 = Basic, see package-gen2.js). The plugin rejects 1000 and above with HTTP 400.
- * @param {Object} [templateConfig={}] Further template configuration, merged into {@link WorkspaceTemplateRequest}.
+ * @param {Object} [templateConfig={}] Further template configuration in the format of workspace-template.schema.json,
+ *   merged into {@link WorkspaceTemplateRequest}. serializeWorkspaceTemplate() transforms `viewArea` before sending.
  * @returns {Promise<string>} GUID of the new template.
  * @throws {Error} If the HTTP status is not 200, for example 400 (invalid level or body),
  *   401/403 (missing rights), or 404 (plugin not installed).
@@ -258,10 +433,10 @@ async function createWorkspaceTemplate(packageGuid, templateId, displayNameTrans
     var path = '/config/template/' + packageGuid + '/' + COMPONENT_WORKSPACE + '/' + level;
 
     /** @type {WorkspaceTemplateRequest} */
-    var body = Object.assign({}, templateConfig, {
+    var body = serializeWorkspaceTemplate(Object.assign({}, templateConfig, {
         templateId: templateId,
         templateDisplayNameTranslationKey: displayNameTranslationKey
-    });
+    }));
 
     try {
         // The plugin returns plain JSON without the result/exception envelope, so xhr.restcall cannot be used.
