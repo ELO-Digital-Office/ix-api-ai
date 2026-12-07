@@ -33,6 +33,7 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
 | [metadata-gen1.js](javascript/metadata-gen1.js) | Gen1 mask and `objKeys` | `createDocMask`, `checkinDocMask` | [Metadata Gen1](../../knowledge/guides/metadata-gen1.md) |
 | [metadata-gen2.js](javascript/metadata-gen2.js) | Gen2 aspects and aspect mask | `createAspect`, `createAspectAssoc`, `createAspectMask` | [Metadata Gen2](../../knowledge/guides/metadata-gen2.md) |
 | [localization.js](javascript/localization.js) | Create and find translation terms | `checkinTranslateTerms`, `findFirstTranslateTerms`, `findNextTranslateTerms` | [Metadata Gen2](../../knowledge/guides/metadata-gen2.md) |
+| [users.js](javascript/users.js) | Create a user with a client type and a group, add the user to the group, find and delete them | `createUser`, `checkinUser`, `checkoutUser`, `findFirstUsers`, `findNextUsers`, `deleteUser` | |
 | [find-loop.js](javascript/find-loop.js) | Paged search helper | `findFirstSords`, `findNextSords`, `findClose` | [Pagination](../../knowledge/patterns/pagination.md) |
 | [find-children.js](javascript/find-children.js) | Direct children | `findChildren` | [Search](../../knowledge/guides/search.md) |
 | [find-descendants.js](javascript/find-descendants.js) | All descendants | `findChildren.endLevel` | [Search](../../knowledge/guides/search.md) |
