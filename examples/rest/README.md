@@ -10,8 +10,8 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
   `clientInfo`, `parentId`). The credentials are demo placeholders; load real
   values from the environment.
 - `rest-call.js` defines the global `xhr` helper: `restcall(path, params)`,
-  `restcallWithStreams(path, params, files)`, `upload(file)`, `download(url)`,
-  `purgeSord(objId)`.
+  `restcallWithStreams(path, params, files)`, `upload(file)`, `uploadToUrl(url, data)`,
+  `download(url)`, `purgeSord(objId)`.
 - `login.js` authenticates and loads the constants into the global `CONST`.
   All other examples assume this has happened.
 - `find-loop.js` defines `findSords(findInfo, sordZ)`, used by the search
@@ -34,6 +34,7 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
 | [metadata-gen2.js](javascript/metadata-gen2.js) | Gen2 aspects and aspect mask | `createAspect`, `createAspectAssoc`, `createAspectMask` | [Metadata Gen2](../../knowledge/guides/metadata-gen2.md) |
 | [localization.js](javascript/localization.js) | Create and find translation terms | `checkinTranslateTerms`, `findFirstTranslateTerms`, `findNextTranslateTerms` | [Metadata Gen2](../../knowledge/guides/metadata-gen2.md) |
 | [users.js](javascript/users.js) | Create a user with a client type and a group, add the user to the group, find and delete them | `createUser`, `checkinUser`, `checkoutUser`, `findFirstUsers`, `findNextUsers`, `deleteUser` | |
+| [config-files.js](javascript/config-files.js) | Upload a file into the initdata directory, list and find it, delete it | `checkinConfigFilesBegin`, `checkinConfigFilesEnd`, `findFirstConfigFiles`, `findNextConfigFiles`, `deleteConfigFiles` | |
 | [find-loop.js](javascript/find-loop.js) | Paged search helper | `findFirstSords`, `findNextSords`, `findClose` | [Pagination](../../knowledge/patterns/pagination.md) |
 | [find-children.js](javascript/find-children.js) | Direct children | `findChildren` | [Search](../../knowledge/guides/search.md) |
 | [find-descendants.js](javascript/find-descendants.js) | All descendants | `findChildren.endLevel` | [Search](../../knowledge/guides/search.md) |

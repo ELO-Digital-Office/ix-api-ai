@@ -65,6 +65,19 @@ var XHR = function () {
 	};
 
 	/**
+	 * Send data to an upload URL returned by the Indexserver, e.g. ConfigFile.url.
+	 * @param {string} url Absolute URL or URL relative to the REST endpoint.
+	 * @param {Blob|string} data Data to be uploaded. It must not be empty.
+	 * @param {string} [contentType] Content type of the data. Default: application/octet-stream.
+	 * @return {Promise<string>} The response body, e.g. to be stored in ConfigFile.uploadResult.
+	 */
+	this.uploadToUrl = function (url, data, contentType) {
+		var target = /^https?:\/\//i.test(url) ? url : _concatUrlParts(this._restUrl, url);
+		return this._send('POST', target, data, contentType || 'application/octet-stream')
+			.then(response => response.content);
+	};
+
+	/**
 	 * Parse JSON formatted response.
 	 * If the response contains an exception message, throw this message as Error.
 	 * @param JSON response received from Indexserver
