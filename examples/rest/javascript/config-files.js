@@ -25,8 +25,9 @@ async function configFileExample(fileName, content) {
 }
 
 /**
- * Uploads a file into a server side configuration directory with a single
- * multipart/form-data request to checkinConfigFiles.
+ * Uploads a file into a server side configuration directory. checkinConfigFiles
+ * does not accept multipart/form-data, so the content is sent Base64 encoded in
+ * FileData.data of a JSON request.
  *
  * @param {string} path - Destination directory and file name, e.g. "initdata/file1.txt".
  * @param {Blob|string} content - Content of the file. It must not be empty.
@@ -34,15 +35,22 @@ async function configFileExample(fileName, content) {
  */
 async function uploadConfigFile(path, content) {
     var file = content instanceof Blob ? content : new Blob([content]);
+    var bytes = new Uint8Array(await file.arrayBuffer());
 
-    await xhr.restcallWithStreams('IXServicePortIF/checkinConfigFiles', {
+    // Encode in chunks to avoid exceeding the maximum number of function arguments.
+    var binary = '';
+    var chunkSize = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+
+    await xhr.restcall('IXServicePortIF/checkinConfigFiles', {
         configFiles: [{
             dir: path,
-            // Reference the file by the field name used in the FormData object (see restcallWithStreams).
-            fileData: { stream: { streamId: 'files[0]' } }
+            fileData: { data: btoa(binary) }
         }],
         unlockZ: CONST.LOCK.NO
-    }, [file]);
+    });
 }
 
 /**

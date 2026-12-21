@@ -46,7 +46,9 @@ var objId = doc.objId;
 Upload files always with `multipart/form-data`: parameters in form field
 `data`, files in field `files`; reference them as `files[0]`, `files[1]`, ...
 Only small BLOBs may be sent as Base64 in `FileData.data` (UTF-8 encode
-strings first).
+strings first). `checkinConfigFiles` cannot receive `multipart/form-data`;
+always send its file Base64 encoded in `ConfigFile.fileData.data` (see
+`examples/rest/javascript/config-files.js`).
 
 For many parallel uploads prefer HTTP/1.1 over HTTP/2: with HTTP/2 an
 `IOException` `EOF reached while reading` occurred. In Java use

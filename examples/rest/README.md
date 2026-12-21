@@ -34,7 +34,7 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
 | [metadata-gen2.js](javascript/metadata-gen2.js) | Gen2 aspects and aspect mask | `createAspect`, `createAspectAssoc`, `createAspectMask` | [Metadata Gen2](../../knowledge/guides/metadata-gen2.md) |
 | [localization.js](javascript/localization.js) | Create and find translation terms | `checkinTranslateTerms`, `findFirstTranslateTerms`, `findNextTranslateTerms` | [Metadata Gen2](../../knowledge/guides/metadata-gen2.md) |
 | [users.js](javascript/users.js) | Create a user with a client type and a group, add the user to the group, find and delete them | `createUser`, `checkinUser`, `checkoutUser`, `findFirstUsers`, `findNextUsers`, `deleteUser` | |
-| [config-files.js](javascript/config-files.js) | Upload a file into the initdata directory, list and find it, delete it | `checkinConfigFiles`, `findFirstConfigFiles`, `findNextConfigFiles`, `deleteConfigFiles` | |
+| [config-files.js](javascript/config-files.js) | Upload a file (Base64 in `FileData.data`) into the initdata directory, list and find it, delete it | `checkinConfigFiles`, `findFirstConfigFiles`, `findNextConfigFiles`, `deleteConfigFiles` | |
 | [process-ocr.js](javascript/process-ocr.js) | Check OCR availability, query languages, recognize text of an uploaded file (multipart/form-data) and of a repository document (synchronous) | `processOcr` | |
 | [find-loop.js](javascript/find-loop.js) | Paged search helper | `findFirstSords`, `findNextSords`, `findClose` | [Pagination](../../knowledge/patterns/pagination.md) |
 | [find-children.js](javascript/find-children.js) | Direct children | `findChildren` | [Search](../../knowledge/guides/search.md) |
