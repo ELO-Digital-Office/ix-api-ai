@@ -4044,6 +4044,23 @@
         "operationId": "IXServicePortIF_checkinConfigFiles",
         "requestBody": {
           "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinConfigFiles"
+                  },
+                  "file": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            },
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinConfigFiles"
@@ -4120,6 +4137,23 @@
         "operationId": "IXServicePortIF_checkinConfigFilesEnd",
         "requestBody": {
           "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinConfigFilesEnd"
+                  },
+                  "file": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            },
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinConfigFilesEnd"
@@ -4517,6 +4551,23 @@
         "operationId": "IXServicePortIF_checkinDocsEnd",
         "requestBody": {
           "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinDocsEnd"
+                  },
+                  "file": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            },
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinDocsEnd"
@@ -5560,6 +5611,23 @@
         "operationId": "IXServicePortIF_checkinUsers",
         "requestBody": {
           "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinUsers"
+                  },
+                  "file": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            },
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinUsers"
@@ -5598,6 +5666,23 @@
         "operationId": "IXServicePortIF_checkinWorkFlow",
         "requestBody": {
           "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinWorkFlow"
+                  },
+                  "file": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            },
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BRequest_IXServicePortIF_checkinWorkFlow"
@@ -10529,7 +10614,7 @@
       }
     },
     "/IXServicePortIF/executeScript": {
-      "summary": "Execute a script.",
+      "summary": "Execute a script. This method is no longer available. An exception will be thrown when called.",
       "description": "Interface de.elo.ix.client.IXServicePortIF, method executeScript",
       "post": {
         "tags": [
@@ -13502,6 +13587,23 @@
         "operationId": "IXServicePortIF_processOcr",
         "requestBody": {
           "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "$ref": "#/components/schemas/BRequest_IXServicePortIF_processOcr"
+                  },
+                  "file": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  }
+                }
+              }
+            },
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/BRequest_IXServicePortIF_processOcr"
@@ -18968,7 +19070,7 @@
             "format": "byte"
           },
           "stream": {
-            "description": "File data as input stream.\nThis member can only be used if the FileData object is a member of\n {@link MapValue} or {@link DocVersion}.",
+            "description": "File data as input stream.",
             "$ref": "#/components/schemas/BStreamReference"
           }
         },
@@ -22252,7 +22354,7 @@
             "format": "int32"
           }
         },
-        "description": "The function executeScript returns an object of this class to provide returned information or\nerror information."
+        "description": "The function executeScript returns an object of this class to provide returned information or\nerror information.\n \n This class is deprecated because its associated function {@code executeScript} is no longer available."
       },
       "FixedPointNumberSingleValue": {
         "type": "object",
@@ -53502,7 +53604,7 @@
             }
           }
         },
-        "description": "This class is used to specify which script has to be executed in function executeScript.\nThe\n script has to be an ELO Windows CLIENT OLE-Automation script."
+        "description": "This class is used to specify which script has to be executed in function executeScript.\nThe\n script has to be an ELO Windows CLIENT OLE-Automation script.\n \n This class is deprecated because its associated function {@code executeScript} is no longer available."
       },
       "IconDataC": {
         "type": "object",

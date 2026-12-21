@@ -3424,7 +3424,7 @@ This class describes an event bus listener.
 
 ## `ExecuteScriptParams`
 
-This class is used to specify which script has to be executed in function executeScript. The script has to be an ELO Windows CLIENT OLE-Automation script.
+This class is used to specify which script has to be executed in function executeScript. The script has to be an ELO Windows CLIENT OLE-Automation script. This class is deprecated because its associated function `executeScript` is no longer available.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -3437,7 +3437,7 @@ This class is used to specify which script has to be executed in function execut
 
 ## `ExecuteScriptResult`
 
-The function executeScript returns an object of this class to provide returned information or error information.
+The function executeScript returns an object of this class to provide returned information or error information. This class is deprecated because its associated function `executeScript` is no longer available.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -3607,7 +3607,7 @@ Class for the data contained in a file. Copyright: Copyright (c) 2004 Organisati
 |----------|------|-------------|
 | `contentType` | string | MIME-Type/document extension, for example text/xml or image/tiff or txt. |
 | `data` | string | File data as byte array. |
-| `stream` | BStreamReference | File data as input stream. This member can only be used if the FileData object is a member of `MapValue` or `DocVersion`. |
+| `stream` | BStreamReference | File data as input stream. |
 
 ## `FileDataC`
 

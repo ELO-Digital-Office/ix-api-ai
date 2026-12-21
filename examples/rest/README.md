@@ -10,8 +10,8 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
   `clientInfo`, `parentId`). The credentials are demo placeholders; load real
   values from the environment.
 - `rest-call.js` defines the global `xhr` helper: `restcall(path, params)`,
-  `restcallWithStreams(path, params, files)`, `upload(file)`, `download(url)`,
-  `purgeSord(objId)`.
+  `restcallWithStreams(path, params, files)`,
+  `download(url)`, `purgeSord(objId)`.
 - `login.js` authenticates and loads the constants into the global `CONST`.
   All other examples assume this has happened.
 - `find-loop.js` defines `findSords(findInfo, sordZ)`, used by the search
@@ -23,7 +23,7 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
 | --- | --- | --- | --- |
 | [config.js](javascript/config.js) | Configuration | | [Authentication](../../knowledge/guides/authentication.md) |
 | [login.js](javascript/login.js) | API Key, Bearer, Basic login; constants | `login`, `getConstants` | [Authentication](../../knowledge/guides/authentication.md) |
-| [rest-call.js](javascript/rest-call.js) | Request helper, upload, download, purge | `BUtility/upload`, `deleteSord` | [Indexserver](../../knowledge/concepts/indexserver.md) |
+| [rest-call.js](javascript/rest-call.js) | Request helper, multipart upload, download, purge | `deleteSord` | [Indexserver](../../knowledge/concepts/indexserver.md) |
 | [base64.js](javascript/base64.js) | UTF-8 safe Base64 | | [Documents](../../knowledge/guides/documents.md) |
 | [insert-folder.js](javascript/insert-folder.js) | Create a folder | `createSord`, `checkinSord`, `checkoutSord` | [Folders](../../knowledge/guides/folders.md) |
 | [insert-path.js](javascript/insert-path.js) | Create a folder path | `checkinSordPath` | [Folders](../../knowledge/guides/folders.md) |
@@ -33,6 +33,9 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
 | [metadata-gen1.js](javascript/metadata-gen1.js) | Gen1 mask and `objKeys` | `createDocMask`, `checkinDocMask` | [Metadata Gen1](../../knowledge/guides/metadata-gen1.md) |
 | [metadata-gen2.js](javascript/metadata-gen2.js) | Gen2 aspects and aspect mask | `createAspect`, `createAspectAssoc`, `createAspectMask` | [Metadata Gen2](../../knowledge/guides/metadata-gen2.md) |
 | [localization.js](javascript/localization.js) | Create and find translation terms | `checkinTranslateTerms`, `findFirstTranslateTerms`, `findNextTranslateTerms` | [Metadata Gen2](../../knowledge/guides/metadata-gen2.md) |
+| [users.js](javascript/users.js) | Create a user with a client type and a group, add the user to the group, find and delete them | `createUser`, `checkinUser`, `checkoutUser`, `findFirstUsers`, `findNextUsers`, `deleteUser` | |
+| [config-files.js](javascript/config-files.js) | Upload a file into the initdata directory, list and find it, delete it | `checkinConfigFiles`, `findFirstConfigFiles`, `findNextConfigFiles`, `deleteConfigFiles` | |
+| [process-ocr.js](javascript/process-ocr.js) | Check OCR availability, query languages, recognize text of an uploaded file (multipart/form-data) and of a repository document (synchronous) | `processOcr` | |
 | [find-loop.js](javascript/find-loop.js) | Paged search helper | `findFirstSords`, `findNextSords`, `findClose` | [Pagination](../../knowledge/patterns/pagination.md) |
 | [find-children.js](javascript/find-children.js) | Direct children | `findChildren` | [Search](../../knowledge/guides/search.md) |
 | [find-descendants.js](javascript/find-descendants.js) | All descendants | `findChildren.endLevel` | [Search](../../knowledge/guides/search.md) |
@@ -43,6 +46,7 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
 | [move-sord.js](javascript/move-sord.js) | Move an object | `refSord` | [Folders](../../knowledge/guides/folders.md) |
 | [workflow.js](javascript/workflow.js) | Start workflows, find and forward tasks | `startWorkFlow`, `startAdHocWorkFlow`, `beginEditWorkFlowNode`, `endEditWorkFlowNode` | [Workflows](../../knowledge/guides/workflows.md) |
 | [invoke-rf.js](javascript/invoke-rf.js) | Call a registered function | `executeRegisteredFunctionString` | |
+| [workspace-template.js](javascript/workspace-template.js) | Create a workspace template via the ELO Spaces plugin (not part of the Indexserver OpenAPI); [workspace-template.schema.json](javascript/workspace-template.schema.json) is the JSON Schema of the template object; `serializeWorkspaceTemplate`/`deserializeWorkspaceTemplate` convert `viewArea.views` and `treeArea.trees` (filter trees) from and to the plugin's `viewArea¶views¶<mask GUID>¶tabs` and `treeArea¶trees` keys | `POST /plugin/de.elo.ix.plugin.rest/com.elo.spaces/config/template/{packageGuid}/workspace/{level}` | |
 
 ## Running
 

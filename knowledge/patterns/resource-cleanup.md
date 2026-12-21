@@ -9,7 +9,6 @@ Several operations allocate server resources that the client must release.
 | Workflow lock | `beginEditWorkFlowNode` with `CONST.LOCK.YES` | `endEditWorkFlowNode` (forward, or `bCancel: true`) |
 | Mask/aspect lock | `checkout*` with `lockZ: CONST.LOCK.YES` | `checkin*` with `unlockZ: CONST.LOCK.YES` |
 | Session | `login` | `logout` |
-| Temporary upload | `BUtility/upload` | Consumed by the next check-in |
 | Demo objects | Examples, tests | `deleteSord`, then `deleteFinally: true` |
 
 ## Always use `finally`
