@@ -209,9 +209,9 @@ because it is optional. The response is `{"result": <Returns>}` on success or
 | `/IXServicePortIF/checkinActivityProject` | `actProj`: ActivityProject, `unlockZ`: LockZ | string | This function writes an activity project into the database. |
 | `/IXServicePortIF/checkinAspect` | `aspect`: Aspect, `aspectZ`: AspectZ, `unlockZ`: LockZ | int32 | Update or insert an `Aspect` object. |
 | `/IXServicePortIF/checkinColors` | `colors`: ColorData[], `unlockZ`: LockZ | void | Check-in the marker definitions (colors for the archive entries). |
-| `/IXServicePortIF/checkinConfigFiles` | `configFiles`: ConfigFile[], `unlockZ`: LockZ | void | Uploads configuration files to the configuration directory on the server. |
+| `/IXServicePortIF/checkinConfigFiles` | body (multipart/form-data): object, `configFiles`: ConfigFile[], `unlockZ`: LockZ | void | Uploads configuration files to the configuration directory on the server. |
 | `/IXServicePortIF/checkinConfigFilesBegin` | `names`: string[] | ConfigFile[] | Prepare ConfigFile objects with URLs to upload configuration or intray files. |
-| `/IXServicePortIF/checkinConfigFilesEnd` | `configFiles`: ConfigFile[], `unlockZ`: LockZ | ConfigFile[] | Finishes a check-in procedure for configuration files. |
+| `/IXServicePortIF/checkinConfigFilesEnd` | body (multipart/form-data): object, `configFiles`: ConfigFile[], `unlockZ`: LockZ | ConfigFile[] | Finishes a check-in procedure for configuration files. |
 | `/IXServicePortIF/checkinCounters` | `counterInfos`: CounterInfo[], `unlockZ`: LockZ | void | Update counter values or create new counters. |
 | `/IXServicePortIF/checkinCryptInfos` | `cryptInfos`: CryptInfo[], `unlockZ`: LockZ | void | Write and optionally unlock encryption information. |
 | `/IXServicePortIF/checkinDocBegin` | `document`: Document | Document | Prepares the Indexserver to enable a document to be checked in. |
@@ -221,7 +221,7 @@ because it is optional. The response is `{"result": <Returns>}` on success or
 | `/IXServicePortIF/checkinDocMask` | `docMask`: DocMask, `docMaskZ`: DocMaskZ, `unlockZ`: LockZ | int32 | Writes a keywording form into the database. |
 | `/IXServicePortIF/checkinDocMaskLineTemplate` | `dmlt`: DocMaskLineTemplate, `dmltZ`: DocMaskLineTemplateZ, `options`: CheckInDocMaskLineTemplateOptions, `lockZ`: LockZ | int32 | Writes a keyword template into the database. |
 | `/IXServicePortIF/checkinDocsBegin` | `documents`: Document[] | Document[] | This method prepares the Index Server to allow multiple documents to be checked in at one time. |
-| `/IXServicePortIF/checkinDocsEnd` | `sords`: Sord[], `sordZs`: SordZ[], `documents`: Document[], `unlockZ`: LockZ | Document[] | This method checks-in uploaded documents. |
+| `/IXServicePortIF/checkinDocsEnd` | body (multipart/form-data): object, `sords`: Sord[], `sordZs`: SordZ[], `documents`: Document[], `unlockZ`: LockZ | Document[] | This method checks-in uploaded documents. |
 | `/IXServicePortIF/checkinEsSettings` | `settings`: ESSettingsObj | ESSettingsObj | Check in ElasticSearch settings for ESConfigPage only. |
 | `/IXServicePortIF/checkinIcon` | `iconInfo`: CheckinIconInfo, `iconZ`: IconZ, `unlockZ`: LockZ | CheckinIconResult | Write or insert icon information. |
 | `/IXServicePortIF/checkinKeys` | `keyInfos`: KeyInfo[], `unlockZ`: LockZ | int32[] | Writes or inserts key objects. |
@@ -248,8 +248,8 @@ because it is optional. The response is `{"result": <Returns>}` on success or
 | `/IXServicePortIF/checkinTranslateTerms` | `tterms`: TranslateTerm[], `unlockZ`: LockZ | string[] | Write or insert terms into the translation table. |
 | `/IXServicePortIF/checkinUser` | `userInfo`: UserInfo, `checkinUsersZ`: CheckinUsersZ, `unlockZ`: LockZ | int32 | Update or insert a user or group. |
 | `/IXServicePortIF/checkinUserProfile` | `userProfile`: UserProfile, `unlockZ`: LockZ | void | Write (add) user profile options. |
-| `/IXServicePortIF/checkinUsers` | `userInfos`: UserInfo[], `checkinUsersZ`: CheckinUsersZ, `unlockZ`: LockZ | int32[] | Updates or inserts users or groups. |
-| `/IXServicePortIF/checkinWorkFlow` | `wf`: WFDiagram, `workFlowDiagramZ`: WFDiagramZ, `unlockZ`: LockZ | int32 | Write/create a workflow. |
+| `/IXServicePortIF/checkinUsers` | body (multipart/form-data): object, `userInfos`: UserInfo[], `checkinUsersZ`: CheckinUsersZ, `unlockZ`: LockZ | int32[] | Updates or inserts users or groups. |
+| `/IXServicePortIF/checkinWorkFlow` | body (multipart/form-data): object, `wf`: WFDiagram, `workFlowDiagramZ`: WFDiagramZ, `unlockZ`: LockZ | int32 | Write/create a workflow. |
 | `/IXServicePortIF/checkinWorkflowTemplate` | `wf`: WFDiagram, `wfZ`: WFDiagramZ, `unlockZ`: LockZ | int32[] | Check in a workflow template as a new version or overwrite an existing version. |
 | `/IXServicePortIF/checkoutActivity` | `actGuid`: string, `lockZ`: LockZ | Activity | This function reads and optionally locks an activity. |
 | `/IXServicePortIF/checkoutActivityProject` | `projectName`: string, `lockZ`: LockZ | ActivityProject | This function reads and optionally locks an activity project. |
@@ -457,7 +457,7 @@ because it is optional. The response is `{"result": <Returns>}` on success or
 | `/IXServicePortIF/openEventBus` | `params`: EventBusParams | string | Open a new event bus. |
 | `/IXServicePortIF/parseException` | `exceptionString`: string | IXExceptionData | Parses the given string of an exception into a structured IXExceptionData object. |
 | `/IXServicePortIF/processFindResult` | `searchId`: string, `procInfo`: ProcessInfo | JobState | Executes the processing information given by `processInfo` for all objects found by a `findFirstSords` call. |
-| `/IXServicePortIF/processOcr` | `ocrInfo`: OcrInfo | OcrResult | Compute OCR on the given image data or on an archived document. |
+| `/IXServicePortIF/processOcr` | body (multipart/form-data): object, `ocrInfo`: OcrInfo | OcrResult | Compute OCR on the given image data or on an archived document. |
 | `/IXServicePortIF/processTrees` | `navigationInfo`: NavigationInfo, `procInfo`: ProcessInfo | JobState | `processTrees` extends ValueClass implements a generic tree walk for all subtrees specified in `navInfo`. |
 | `/IXServicePortIF/provideCryptPassword` | `encryptionSet`: string, `pwd`: string | void | Provide a password to be used in the current session for encrypting and decrypting of documents. |
 | `/IXServicePortIF/provideSystemCryptPassword` | `encryptionSet`: string, `pwd`: string | void | Provide a system password to be used in the current session for encrypting and decrypting of documents. |

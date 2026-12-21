@@ -43,13 +43,14 @@ var doc = await xhr.restcallWithStreams('IXServicePortIF/checkinDocEnd', {
 var objId = doc.objId;
 ```
 
-Upload options:
+Upload files always with `multipart/form-data`: parameters in form field
+`data`, files in field `files`; reference them as `files[0]`, `files[1]`, ...
+Only small BLOBs may be sent as Base64 in `FileData.data` (UTF-8 encode
+strings first).
 
-1. `multipart/form-data` (preferred): parameters in form field `data`, files in
-   field `files`; reference them as `files[0]`, `files[1]`, ...
-2. `POST BUtility/upload` with raw bytes -> `{ streamId }`; use that ID in the
-   check-in.
-3. Small BLOBs only: Base64 in `FileData.data` (UTF-8 encode strings first).
+For many parallel uploads prefer HTTP/1.1 over HTTP/2: with HTTP/2 an
+`IOException` `EOF reached while reading` occurred. In Java use
+`HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)`.
 
 ## Read and download
 

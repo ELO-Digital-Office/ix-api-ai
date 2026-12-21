@@ -20,6 +20,7 @@
 | Search returns at most 10000 hits | `findOptions.totalCount` default | Check `breakTotalCount`; narrow the search or raise `totalCount` |
 | Server resources grow, searches slow | Searches not closed | Call `findClose` in `finally` |
 | Uploaded file missing in document | `streamId` does not match the form field (`files[0]`) or file not appended | Use the same field name and index in `FormData` and `streamId` |
+| `IOException: EOF reached while reading` when uploading many documents in parallel | HTTP/2 connection used for parallel uploads | Force HTTP/1.1 in the HTTP client (Java: `HttpClient.Version.HTTP_1_1`) and limit parallel uploads |
 | Download fails with an HTTP error status | Stream URL expired (1 min) or already used | Read the Sord again and download immediately |
 | CORS error in browser | `Access-Control-Allow-Origin` not configured | Add it to Indexserver `config.xml` |
 | Workflow task not forwarded, workflow stays locked | `endEditWorkFlowNode` not called after an error | Call it with `bCancel: true` in `finally` |

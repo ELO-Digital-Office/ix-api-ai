@@ -46,9 +46,9 @@ var objId = doc.objId;
 
 ## Uploading file content
 
-There are three ways to transfer file content.
+There are two ways to transfer file content.
 
-### multipart/form-data (recommended)
+### multipart/form-data (always use for files)
 
 Send the parameter object in a form field named `data` and the files in further
 fields. Reference each file by field name and index. With two files in field
@@ -89,19 +89,19 @@ Content-Type: text/plain
 ------X--
 ```
 
-`xhr.restcallWithStreams(path, params, files)` builds this request.
+`xhr.restcallWithStreams(path, params, files)` builds this request. Other
+operations that accept files, such as `checkinConfigFiles` and `processOcr`,
+use the same format; see
+[config-files.js](../../examples/rest/javascript/config-files.js).
 
-### Temporary upload
+### Parallel uploads: prefer HTTP/1.1
 
-If multipart is not possible, upload the file first to
-`POST /BUtility/upload` (body: raw bytes). The response contains a stream ID:
-
-```json
-{ "result": { "streamId": "6596943602124994030" } }
-```
-
-Use it in the following check-in: `"fileData": { "stream": { "streamId": "6596943602124994030" } }`.
-`xhr.upload(file, contentType)` performs this call.
+Configure the HTTP client to use HTTP/1.1, not HTTP/2, when many documents are
+uploaded in parallel. With HTTP/2, parallel uploads were observed to fail with
+an `IOException` such as `EOF reached while reading` (Java `HttpClient`). With
+HTTP/1.1 each concurrent upload uses its own connection. Limit the number of
+parallel uploads as well. In Java, use
+`HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)`.
 
 ### Base64 in the JSON body
 

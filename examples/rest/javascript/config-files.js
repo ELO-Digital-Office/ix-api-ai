@@ -25,27 +25,24 @@ async function configFileExample(fileName, content) {
 }
 
 /**
- * Uploads a file into a server side configuration directory in three steps:
- * checkinConfigFilesBegin returns an upload URL, the content is sent to this URL,
- * and checkinConfigFilesEnd finishes the check-in.
+ * Uploads a file into a server side configuration directory with a single
+ * multipart/form-data request to checkinConfigFiles.
  *
  * @param {string} path - Destination directory and file name, e.g. "initdata/file1.txt".
  * @param {Blob|string} content - Content of the file. It must not be empty.
  * @returns {Promise<void>}
  */
 async function uploadConfigFile(path, content) {
-    var configFiles = await xhr.restcall('IXServicePortIF/checkinConfigFilesBegin', {
-        names: [path]
-    });
+    var file = content instanceof Blob ? content : new Blob([content]);
 
-    var configFile = configFiles[0];
-    // The upload response must be passed back to the Indexserver in checkinConfigFilesEnd.
-    configFile.uploadResult = await xhr.uploadToUrl(configFile.url, content);
-
-    await xhr.restcall('IXServicePortIF/checkinConfigFilesEnd', {
-        configFiles: [configFile],
+    await xhr.restcallWithStreams('IXServicePortIF/checkinConfigFiles', {
+        configFiles: [{
+            dir: path,
+            // Reference the file by the field name used in the FormData object (see restcallWithStreams).
+            fileData: { stream: { streamId: 'files[0]' } }
+        }],
         unlockZ: CONST.LOCK.NO
-    });
+    }, [file]);
 }
 
 /**
