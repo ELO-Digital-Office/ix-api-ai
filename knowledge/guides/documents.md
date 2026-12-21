@@ -90,8 +90,10 @@ Content-Type: text/plain
 ```
 
 `xhr.restcallWithStreams(path, params, files)` builds this request. Other
-operations that accept files, such as `checkinConfigFiles` and `processOcr`,
-use the same format; see
+operations that accept files, such as `processOcr`, use the same format. Not
+every operation with a multipart definition accepts it: `checkinConfigFiles`
+cannot receive `multipart/form-data`. Send the file Base64 encoded in
+`FileData.data` instead; see
 [config-files.js](../../examples/rest/javascript/config-files.js).
 
 ### Parallel uploads: prefer HTTP/1.1
