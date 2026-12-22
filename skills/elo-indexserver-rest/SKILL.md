@@ -52,7 +52,7 @@ legacy APIs, ELO UI development, direct database access.
 | Task | Reference | Examples |
 | --- | --- | --- |
 | Login, sessions, Bearer/Basic/cookie, constants | [authentication.md](references/authentication.md) | `login.js`, `rest-call.js`, `config.js` |
-| Folders, documents, upload/download, references, move, map data | [documents.md](references/documents.md) | `insert-folder.js`, `insert-document.js`, `insert-doc-att.js`, `insert-path.js`, `create-reference.js`, `move-sord.js`, `write-map.js` |
+| Folders, documents, upload/download, references, move, map data | [documents.md](references/documents.md) | `insert-folder.js`, `insert-document.js`, `insert-doc-att.js`, `insert-path.js`, `find-by-id.js`, `create-reference.js`, `move-sord.js`, `write-map.js` |
 | Gen1 masks and `objKeys`, Gen2 aspects | [metadata.md](references/metadata.md) | `metadata-gen1.js`, `metadata-gen2.js` |
 | Translation keys, localized display names, translation terms | [localization.md](references/localization.md) | `localization.js`, `metadata-gen2.js` |
 | Find children/descendants, full text, index, aspects | [search.md](references/search.md) | `find-loop.js`, `find-children.js`, `find-descendants.js`, `find-fulltext.js`, `find-metadata.js`, `find-aspects.js` |

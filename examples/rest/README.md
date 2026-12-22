@@ -27,6 +27,7 @@ adaptation, in Node.js 18+ (`fetch`/`FormData` instead of `XMLHttpRequest`).
 | [base64.js](javascript/base64.js) | UTF-8 safe Base64 | | [Documents](../../knowledge/guides/documents.md) |
 | [insert-folder.js](javascript/insert-folder.js) | Create a folder | `createSord`, `checkinSord`, `checkoutSord` | [Folders](../../knowledge/guides/folders.md) |
 | [insert-path.js](javascript/insert-path.js) | Create a folder path | `checkinSordPath` | [Folders](../../knowledge/guides/folders.md) |
+| [find-by-id.js](javascript/find-by-id.js) | Address one object by ID, GUID, `ARCPATH:`, `FSPATH:` or `OKEY:` | `checkoutSord` | [Folders](../../knowledge/guides/folders.md) |
 | [insert-document.js](javascript/insert-document.js) | Upload and download a document | `createDoc`, `checkinDocEnd` | [Documents](../../knowledge/guides/documents.md) |
 | [insert-doc-att.js](javascript/insert-doc-att.js) | Document with attachment | `checkinDocEnd`, `checkoutDoc` | [Documents](../../knowledge/guides/documents.md) |
 | [write-map.js](javascript/write-map.js) | Map values, BLOBs, streams | `checkinMap`, `checkoutMap` | [Documents](../../knowledge/guides/documents.md) |

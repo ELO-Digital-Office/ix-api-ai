@@ -1,6 +1,6 @@
 # Folders and Documents
 
-Examples in `examples/rest/javascript/`: `insert-folder.js`, `insert-path.js`,
+Examples in `examples/rest/javascript/`: `insert-folder.js`, `insert-path.js`, `find-by-id.js`,
 `insert-document.js`, `insert-doc-att.js`, `create-reference.js`,
 `move-sord.js`, `write-map.js`.
 Details: `knowledge/concepts/sord.md`, `knowledge/guides/folders.md`,

@@ -3,8 +3,23 @@
 Examples:
 [insert-folder.js](../../examples/rest/javascript/insert-folder.js),
 [insert-path.js](../../examples/rest/javascript/insert-path.js),
+[find-by-id.js](../../examples/rest/javascript/find-by-id.js),
 [create-reference.js](../../examples/rest/javascript/create-reference.js),
 [move-sord.js](../../examples/rest/javascript/move-sord.js).
+
+## Find an object by ID, path, or index value
+
+`checkoutSord` accepts these `objId` forms (see
+[find-by-id.js](../../examples/rest/javascript/find-by-id.js)):
+
+| Form | Example |
+| --- | --- |
+| Object ID | `"4711"` |
+| GUID | `"(E10E1000-E100-E100-E100-E10E10E10E30)"` |
+| Absolute path | `"ARCPATH:/folder/subfolder/sord"` |
+| Relative path | `"ARCPATH[parentId]:/subfolder/sord"` |
+| Path with file extension | `"FSPATH:/folder/subfolder/sordname.ext"` |
+| Gen 1 index value | `"OKEY:objkey.name=objkey.data"` |
 
 ## Create a folder
 

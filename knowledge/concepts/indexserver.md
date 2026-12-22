@@ -111,8 +111,10 @@ accept:
 
 - a numeric ID (`"123"`),
 - a GUID (`"(E10E1000-E100-E100-E100-E10E10E10E30)"`),
-- an archive path (`"ARCPATH:/Folder/Subfolder"`),
-- an index value lookup (`"OKEY:ELOINDEX=..."`),
+- an absolute archive path (`"ARCPATH:/Folder/Subfolder"`),
+- a path relative to a parent (`"ARCPATH[parentId]:/Subfolder"`),
+- a path with file extension (`"FSPATH:/Folder/Subfolder/name.ext"`),
+- a Gen 1 index value lookup (`"OKEY:ELOINDEX=..."`),
 - and for masks also the mask name.
 
 ## Related
